@@ -1,13 +1,10 @@
 # Accessibility Atlas
 
-[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Datasets](https://img.shields.io/badge/datasets-62-blue.svg)](#datasets)
-[![Notebooks](https://img.shields.io/badge/notebooks-10-purple)](https://nbviewer.org/github/lukeslp/accessibility-atlas/tree/main/notebooks/)
-[![Live Site](https://img.shields.io/badge/live-dr.eamer.dev-orange)](https://dr.eamer.dev/datavis/data_trove/)
+I collect disability and accessibility data from US and international sources. Demographics, employment, web accessibility, assistive tech patents, special education, healthcare, housing discrimination, transportation, government benefits,.
 
-62 datasets on disability in the US and globally. Demographics, employment, web accessibility, assistive tech patents, special education, healthcare, housing discrimination, transportation, government benefits, and more.
+Disability data is scattered across dozens of federal agencies, international organizations, and advocacy groups. I keep local data files and analysis notebooks alongside references to external research datasets.
 
-Disability data is scattered across dozens of federal agencies, international organizations, and advocacy groups. This repo puts it all in one place with consistent formatting so you can actually use it.
+The repository contains 50 data files, including alternate formats and companion summaries. The [catalog](dataset_index.json) has 62 entries in 17 categories: 48 local file entries and 14 external references. The smaller `accessibility_dataset_catalog.json` lists 15 external references.
 
 ## What's Inside
 
@@ -162,7 +159,24 @@ Disability data is scattered across dozens of federal agencies, international or
 | `assistive_technology.ipynb` | WIPO patents | Patent growth by category |
 | `sign_language_vision_aac.ipynb` | VizWiz | Visual question answering analysis |
 
-Plus `accessibility_atlas_demo.ipynb` in the root as a quick-start sampler.
+Plus `accessibility_atlas_demo.ipynb` as a root-level sampler and `exploration.ipynb` for a broader exploration.
+
+## Running the Notebooks
+
+The notebooks import Python's standard library plus NumPy, pandas, Matplotlib, and seaborn. A Jupyter Notebook environment is needed to open and run `.ipynb` files. No dependency versions or environment lockfile are provided.
+
+With these packages already available, launch a root example from the repository root:
+
+```sh
+python3 -m notebook accessibility_atlas_demo.ipynb
+```
+
+Category notebooks use paths relative to `notebooks/`. Launch them from that directory:
+
+```sh
+cd notebooks
+python3 -m notebook sign_language_vision_aac.ipynb
+```
 
 ## Quick Start
 
@@ -177,14 +191,16 @@ print(counties.nlargest(10, "disability_rate")[["county_name", "disability_rate"
 # 13-year disability trend
 with open("census_disability_trends_clean.json") as f:
     trends = json.load(f)
-for year in trends["annual_trends"]:
+for year in trends["annual_trends"].values():
     print(f"{year['year']}: {year['disability_rate_pct']}%")
 
 # Employment gap over time (FRED)
 with open("fred_disability_employment.json") as f:
     fred = json.load(f)
-for row in fred["annual_data"]:
-    print(f"{row['year']}: disabled {row['disabled_employment_ratio']}% vs {row['overall_employment_ratio']}%")
+for year, row in fred["annual_data"].items():
+    if "disability_employment_ratio" not in row:
+        continue
+    print(f"{year}: disabled {row['disability_employment_ratio']}% vs {row['total_employment_ratio']}%")
 
 # OECD country comparison
 with open("oecd_disability_data.json") as f:
@@ -195,12 +211,14 @@ for c in oecd["oecd_disability_statistics"]["employment_rates_by_country"]:
 # SSA disability benefits
 with open("ssa_ssdi_ssi_annual.json") as f:
     ssa = json.load(f)
-print(f"SSDI beneficiaries: {ssa['ssdi']['current_beneficiaries']:,}")
+beneficiaries = ssa["ssdi"]["beneficiaries_by_year"]
+year = max(beneficiaries, key=int)
+print(f"Total disabled beneficiaries ({year}): {beneficiaries[year]['total_all_disabled']:,}")
 
 # ADA workplace discrimination
 with open("eeoc_ada_charges.json") as f:
     eeoc = json.load(f)
-print(f"Total ADA charges filed: {eeoc['summary']['total_charges']:,}")
+print(f"Total ADA charges filed: {eeoc['summary']['total_ada_charges_1992_2024']:,}")
 
 # WebAIM Million trends
 with open("webaim_million_2025.json") as f:
@@ -216,11 +234,13 @@ The notebooks in `notebooks/` run through the numbers with charts and breakdowns
 
 ## Sources
 
+See [LICENSES.md](LICENSES.md) for file-level provenance and recorded terms. These are source-specific terms, not a blanket license for the collection.
+
 | Source | License | URL |
 |--------|---------|-----|
 | US Census Bureau ACS | Public Domain | https://data.census.gov |
 | Bureau of Labor Statistics | Public Domain | https://www.bls.gov/cps/cpsdisability.htm |
-| FRED (St. Louis Fed) | Public Domain | https://fred.stlouisfed.org |
+| FRED (St. Louis Fed), BLS series | Public Domain (as recorded in metadata) | https://fred.stlouisfed.org |
 | EEOC | Public Domain | https://www.eeoc.gov/data/enforcement-and-litigation-statistics-0 |
 | Job Accommodation Network (JAN) | Public Domain | https://askjan.org |
 | US Dept. of Education (IDEA/NCES) | Public Domain | https://sites.ed.gov/idea/data/ |
@@ -235,17 +255,15 @@ The notebooks in `notebooks/` run through the numbers with charts and breakdowns
 | SAMHSA NSDUH | Public Domain | https://www.samhsa.gov/data |
 | SSA DI/SSI Reports | Public Domain | https://www.ssa.gov/policy |
 | VA Benefits Administration | Public Domain | https://www.va.gov/disability |
-| HUD Fair Housing | Public Domain | https://www.hud.gov/program_offices/fair_housing_equal_opp |
-| National Transit Database (NTD) | Public Domain | https://www.transit.dot.gov/ntd |
+| HUD Fair Housing | See manifest; includes third-party report summaries | https://www.hud.gov/program_offices/fair_housing_equal_opp |
+| National Transit Database (NTD) | See manifest; includes APTA summaries | https://www.transit.dot.gov/ntd |
 | World Bank Disability Data Hub | CC BY 4.0 | https://www.worldbank.org/en/topic/disability |
-| WIPO PATENTSCOPE | Public Domain | https://patentscope.wipo.int |
+| WIPO PATENTSCOPE | Source terms need confirmation | https://patentscope.wipo.int |
 | HTTP Archive / Web Almanac | CC BY 4.0 | https://httparchive.org |
-| WebAIM Million | Fair use (structured summary) | https://webaim.org/projects/million/ |
-| WebAIM Screen Reader Survey | Fair use (structured summary) | https://webaim.org/projects/screenreadersurvey10/ |
+| WebAIM Million | Published report; redistribution terms unverified | https://webaim.org/projects/million/ |
+| WebAIM Screen Reader Survey | Published report; redistribution terms unverified | https://webaim.org/projects/screenreadersurvey10/ |
 | GSA Section 508 | Public Domain | https://www.section508.gov |
-| UsableNet / Accessibility.works | Fair use (summary stats) | https://info.usablenet.com/ada-website-compliance-lawsuit-tracker |
-| GlobalSymbols | Various CC licenses | https://globalsymbols.com |
-| ARASAAC | CC BY-NC-SA 4.0 | https://arasaac.org |
+| UsableNet / Accessibility.works | Published report; redistribution terms unverified | https://info.usablenet.com/ada-website-compliance-lawsuit-tracker |
 | VizWiz | CC BY 4.0 | https://vizwiz.org |
 
 ## Record Format Examples
@@ -285,26 +303,14 @@ SSA SSDI Beneficiaries:
 ## Citation
 
 ```bibtex
-@dataset{accessibility_atlas_2025,
+@dataset{accessibility_atlas_2026,
   author    = {Steuber, Luke},
   title     = {Accessibility Atlas: Disability Datasets for Research},
-  year      = {2025},
-  url       = {https://github.com/lukeslp/accessibility-atlas},
-  license   = {MIT}
+  year      = {2026},
+  url       = {https://github.com/data-poems/accessibility-atlas-dataset},
+  note      = {Mixed source terms; see LICENSES.md}
 }
 ```
-
-## Author
-
-**Luke Steuber**
-
-[dr.eamer.dev](https://dr.eamer.dev) | [dr.eamer.dev/datavis](https://dr.eamer.dev/datavis) | [dr.eamer.dev/code](https://dr.eamer.dev/code)
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Luke%20Steuber-blue?logo=linkedin)](https://www.linkedin.com/in/lukesteuber/)
-[![Bluesky](https://img.shields.io/badge/Bluesky-@lukesteuber.com-1DA1F2?logo=bluesky)](https://bsky.app/profile/lukesteuber.com)
-[![CodePen](https://img.shields.io/badge/CodePen-lukeslp-black?logo=codepen)](https://codepen.io/lukeslp)
-[![HuggingFace](https://img.shields.io/badge/HuggingFace-lukeslp-yellow?logo=huggingface)](https://huggingface.co/lukeslp)
-[![Kaggle](https://img.shields.io/badge/Kaggle-lucassteuber-20BEFF?logo=kaggle)](https://www.kaggle.com/lucassteuber)
 
 Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
@@ -315,9 +321,11 @@ Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
 ## License
 
-MIT License -- see [LICENSE](LICENSE) for details.
+My original code and documentation are [MIT licensed](LICENSE), copyright (c) 2026 Luke Steuber. Third-party data retains its source terms, including WHO's CC BY-NC-SA 3.0 IGO and OECD's own terms. See the [file-level manifest](LICENSES.md).
 
-Individual datasets carry their own licenses (see Sources table). Most US government data is public domain. WHO data is CC BY-NC-SA 3.0 IGO. WebAIM data is structured from published reports under fair use. VizWiz is CC BY 4.0.
+## Current Limits
+
+The files are snapshots, mostly through February 2026, with different dates, schemas, and coverage. This repository contains no data retrieval or regeneration scripts. WLASL and AAC data are external references only. Identified private values in VizWiz annotations are `[redacted]`; no images are bundled. The examples need the Python packages listed above, and the full notebook collection has not been verified end to end.
 
 ### Related Resources
 

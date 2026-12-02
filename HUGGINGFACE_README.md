@@ -1,7 +1,7 @@
 ---
 license: other
 license_name: mixed-licenses
-license_link: https://github.com/lukeslp/accessibility-atlas
+license_link: https://github.com/data-poems/accessibility-atlas-dataset/blob/main/LICENSES.md
 task_categories:
   - tabular-classification
   - feature-extraction
@@ -27,14 +27,12 @@ size_categories:
 
 # Accessibility Atlas
 
-62 datasets covering disability demographics, employment gaps, web accessibility compliance, assistive technology patents, special education, healthcare, housing discrimination, transportation, government benefits, and more -- across 15 categories.
-
-Built for researchers, journalists, policy analysts, and anyone building tools for disabled communities.
+I collect 50 local data files covering disability demographics, employment gaps, web accessibility compliance, assistive technology patents, special education, healthcare, housing discrimination, transportation, government benefits, and more. The catalog has 62 entries in 17 categories: 48 local file entries and 14 external references.
 
 ## What's Inside
 
 ### US Disability Demographics (Census Bureau)
-8 datasets from the American Community Survey covering county, state, and national disability rates.
+10 datasets from the American Community Survey covering county, state, and national disability rates.
 
 - County-level: 3,100+ counties (ACS 5-Year 2022)
 - State-level: 50 states + DC (ACS 5-Year 2021)
@@ -42,7 +40,7 @@ Built for researchers, journalists, policy analysts, and anyone building tools f
 - Demographics: by race, age, sex, and 6 disability types
 
 ### Disability Employment
-4 datasets on the employment gap, discrimination charges, and workplace accommodations.
+5 datasets on the employment gap, discrimination charges, and workplace accommodations.
 
 - BLS employment/unemployment by disability status
 - FRED 16-year time series (gap narrowing from 40pp to 37pp)
@@ -67,7 +65,7 @@ Built for researchers, journalists, policy analysts, and anyone building tools f
 - HTTP Archive a11y trends 2019-2024
 
 ### International Disability
-8 datasets covering 194+ countries.
+9 datasets covering 194+ countries.
 
 - WHO: disability prevalence, DALYs/YLDs, healthy life expectancy
 - OECD: 34 countries, prevalence/employment/spending
@@ -129,7 +127,7 @@ Plus `accessibility_atlas_demo.ipynb` in root as a quick-start sampler.
 
 ## Data Sources & Licenses
 
-Most data is from US government (public domain) and international organizations (open licenses). Individual datasets carry their own licenses:
+Data comes from US government agencies, international organizations, and published reports. The [file-level manifest](https://github.com/data-poems/accessibility-atlas-dataset/blob/main/LICENSES.md) records provenance and terms from bundled metadata and documentation. These terms have not been independently verified.
 
 | Source | License |
 |--------|---------|
@@ -137,13 +135,16 @@ Most data is from US government (public domain) and international organizations 
 | Bureau of Labor Statistics | Public Domain |
 | US Dept. of Education | Public Domain |
 | SSA, VA, CMS, SAMHSA | Public Domain |
-| HUD, NTD, CRDC | Public Domain |
+| HUD, NTD | See manifest; includes third-party report summaries |
+| CRDC | Public Domain (as recorded in catalog) |
 | WHO Global Health Observatory | CC BY-NC-SA 3.0 IGO |
-| OECD, Eurostat, World Bank | Open licenses (see sources) |
-| WebAIM | Fair use (structured summaries) |
+| OECD | OECD Terms and Conditions |
+| Eurostat | Eurostat copyright policy |
+| World Bank | CC BY 4.0 (as recorded in documentation) |
+| WebAIM | Published report summaries; redistribution terms unverified |
 | VizWiz | CC BY 4.0 |
 
-Full source table with URLs in main README.
+Full source table and notebook launch instructions are in the main README. The notebooks use NumPy, pandas, Matplotlib, seaborn, and Jupyter; dependency versions are not pinned. Data files are snapshots, mostly through February 2026. No regeneration scripts or images are bundled. Identified private values in VizWiz are `[redacted]`; all 4,319 records are retained.
 
 ## File Format
 
@@ -152,9 +153,7 @@ Notebooks: Jupyter (.ipynb)
 
 ## About
 
-Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection. I built this because disability data is scattered across dozens of federal agencies, international organizations, and advocacy groups. Having it all in one place -- with consistent formatting and analysis notebooks -- makes it actually usable.
-
-**Luke Steuber** • [lukesteuber.com](https://lukesteuber.com) • [@lukesteuber.com](https://bsky.app/profile/lukesteuber.com)
+Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection. I built this because disability data is scattered across dozens of federal agencies, international organizations, and advocacy groups. I keep local files and analysis notebooks alongside external dataset references.
 
 ## Citation
 
@@ -170,9 +169,9 @@ Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection. I
 
 ## Distribution
 
-- **GitHub**: [lukeslp/accessibility-atlas](https://github.com/lukeslp/accessibility-atlas)
+- **GitHub**: [data-poems/accessibility-atlas-dataset](https://github.com/data-poems/accessibility-atlas-dataset)
 - **Kaggle**: [lucassteuber/accessibility-atlas](https://www.kaggle.com/datasets/lucassteuber/accessibility-atlas)
 
 ## License
 
-MIT License for the collection. Individual datasets have their own licenses (see table above). Public domain data can be used freely. WHO data is CC BY-NC-SA 3.0 IGO. VizWiz is CC BY 4.0.
+My original code and documentation are MIT licensed. Third-party datasets retain their source terms; see the file-level manifest. WHO metadata specifies CC BY-NC-SA 3.0 IGO, and OECD uses its own terms.
