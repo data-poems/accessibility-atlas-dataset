@@ -1,6 +1,6 @@
 # Accessibility Atlas
 
-I collect disability and accessibility data from US and international sources. Demographics, employment, web accessibility, assistive tech patents, special education, healthcare, housing discrimination, transportation, government benefits,.
+I collect disability and accessibility data from US and international sources. The collection covers demographics, employment, web accessibility, assistive tech patents, special education, healthcare, housing discrimination, transportation, and government benefits.
 
 Disability data is scattered across dozens of federal agencies, international organizations, and advocacy groups. I keep local data files and analysis notebooks alongside references to external research datasets.
 
