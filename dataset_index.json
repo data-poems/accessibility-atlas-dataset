@@ -1,10 +1,12 @@
 {
   "metadata": {
     "created_at": "2025-12-21T12:17:29.026619",
-    "updated_at": "2026-02-19",
+    "updated_at": "2026-12-02",
     "version": "4.0",
     "total_datasets": 62,
-    "note": "Accessibility and disability dataset catalog with local files and external references"
+    "note": "Accessibility and disability dataset catalog with local files and external references",
+    "local_dataset_entries": 48,
+    "external_references": 14
   },
   "categories": {
     "disability_demographics": {
@@ -163,11 +165,6 @@
           "years": "1976-2023",
           "records": "7.5M students, 51 states, 13 disability categories",
           "key_finding": "15.2% of public school students served; autism grew 8.5x since 2000",
-          "docs": [
-            "IDEA_DATA_OVERVIEW.md",
-            "IDEA_ENRICHMENT_SUMMARY.md",
-            "IDEA_QUICK_REFERENCE.md"
-          ],
           "access": "Public domain",
           "format": "JSON"
         },
@@ -272,14 +269,14 @@
           "local_file": "who_healthy_life_expectancy.csv",
           "source": "WHO Global Health Observatory",
           "coverage": "194 countries",
-          "access": "Public domain",
+          "access": "See LICENSES.md for source-specific terms; not public domain",
           "format": "CSV"
         },
         {
           "name": "WHO HALE Long Format",
           "local_file": "who_hale_long.csv",
           "source": "WHO Global Health Observatory",
-          "access": "Public domain",
+          "access": "See LICENSES.md for source-specific terms; not public domain",
           "format": "CSV"
         },
         {
@@ -289,7 +286,7 @@
           "coverage": "194 WHO member states",
           "records": "SDG disability indicators, World Bank health metrics",
           "key_finding": "1.3 billion people (16% of world population) live with significant disability",
-          "access": "Public domain",
+          "access": "See LICENSES.md for source-specific terms; not public domain",
           "format": "JSON"
         },
         {
@@ -313,13 +310,13 @@
           "format": "JSON"
         },
         {
-          "name": "World Bank Disability-Relevant Indicators (2010-2023)",
+          "name": "World Bank Disability-Relevant Indicators (2020-2024)",
           "local_file": "world_bank_disability_indicators.json",
           "source": "World Bank Open Data API v2",
           "years": "2020-2024",
           "coverage": "All World Bank member countries",
           "records": "3,526 records across 10 socioeconomic indicators",
-          "key_finding": "Cross-country data on aging, health spending, employment, literacy, inequality \u2014 context for disability analysis",
+          "key_finding": "Cross-country data on aging, health spending, employment, literacy, inequality - context for disability analysis",
           "access": "CC-BY 4.0",
           "format": "JSON",
           "note": "Updated Feb 2026 with latest available data"
@@ -381,7 +378,7 @@
           "local_file": "vizwiz_val_annotations.csv",
           "url": "https://vizwiz.org/tasks-and-datasets/vqa/",
           "size": "2.6MB validation annotations",
-          "access": "Public download",
+          "access": "CC BY 4.0 (as recorded in repository documentation)",
           "format": "CSV"
         },
         {
@@ -401,7 +398,7 @@
           "url": "https://globalsymbols.com",
           "source": "Compiled from AAC research literature",
           "access": "Various CC licenses (not included - see GlobalSymbols)",
-          "note": "Removed from local collection due to mixed licensing",
+          "note": "Removed mixed-license catalog; this does not establish that symbol artwork was bundled",
           "format": "JSON"
         },
         {
