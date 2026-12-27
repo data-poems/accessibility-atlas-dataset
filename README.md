@@ -4,18 +4,26 @@ I collect disability and accessibility data from US and international sources. T
 
 Disability data is scattered across dozens of federal agencies, international organizations, and advocacy groups. I keep local data files and analysis notebooks alongside references to external research datasets.
 
-The repository contains 50 data files, including alternate formats and companion summaries. The [catalog](dataset_index.json) has 62 entries in 17 categories: 48 local file entries and 14 external references. The smaller `accessibility_dataset_catalog.json` lists 15 external references.
+The repository contains 49 data files, including alternate formats and companion summaries. The [catalog](dataset_index.json) has 61 entries in 17 categories: 47 local file entries and 14 external references. The smaller `accessibility_dataset_catalog.json` lists 15 external references.
+
+## Corrected December 27, 2026
+
+| File | What was wrong | Now |
+|------|----------------|-----|
+| `census_disability_by_county_2022.csv` | Disability counts added up the wrong Census cells. The median county rate read 1.07% | Everyone in each table, from ACS 2018-2022. The median is 15.77% |
+| `census_disability_states_2021.csv` | The same kind of error. Alabama showed 1,805 people with a disability | Removed. `census_disability_states_2023.json` covers the states, where Alabama has 839,445 (16.7%) |
+
+If you used the county or state file before this date, download it again.
 
 ## What's Inside
 
 ### US Disability Demographics (Census Bureau)
 
-10 datasets from the American Community Survey covering county, state, and national disability rates.
+9 datasets from the American Community Survey covering county, state, and national disability rates.
 
 | File | Coverage | Source |
 |------|----------|--------|
-| `census_disability_by_county_2022.csv` | 3,100+ counties | ACS 5-Year 2022 |
-| `census_disability_states_2021.csv` | 50 states + DC | ACS 5-Year 2021 |
+| `census_disability_by_county_2022.csv` | 3,222 counties and equivalents | ACS 5-Year 2018-2022 |
 | `census_disability_states_2023.json` | 50 states + DC + PR | ACS 1-Year 2023, S1810 |
 | `census_disability_by_age_2023.json` | 50 states + DC + PR (age breakdowns) | ACS 1-Year 2023, B18101 |
 | `census_disability_characteristics_2022.json` | National (sex, race, age, 6 types) | ACS 1-Year 2022, S1810 |
@@ -148,7 +156,7 @@ The repository contains 50 data files, including alternate formats and companion
 
 | Notebook | Datasets | What It Does |
 |----------|----------|--------------|
-| `census_disability_demographics.ipynb` | 8 Census files | Maps, trends, demographic breakdowns |
+| `census_disability_demographics.ipynb` | Census files | Maps, trends, demographic breakdowns |
 | `disability_employment.ipynb` | BLS, FRED, EEOC, JAN | Employment gap over time, discrimination charges |
 | `web_accessibility.ipynb` | WebAIM, ADA lawsuits, Section 508 | WCAG failure trends, screen reader market share |
 | `international_disability.ipynb` | WHO, OECD, Eurostat, World Bank, CRPD | Cross-country prevalence and policy comparisons |
@@ -271,7 +279,7 @@ See [LICENSES.md](LICENSES.md) for file-level provenance and recorded terms. The
 Census County Disability:
 ```
 fips,county_name,state_fips,county_fips,total_population,disability_total,disability_rate,...
-01001,"Autauga County, Alabama",01,001,57443,4759,8.29,...
+01001,"Autauga County, Alabama",01,001,57443,9425,16.41,...
 ```
 
 WHO HALE (Long Format):

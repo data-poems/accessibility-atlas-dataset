@@ -27,15 +27,24 @@ size_categories:
 
 # Accessibility Atlas
 
-I collect 50 local data files covering disability demographics, employment gaps, web accessibility compliance, assistive technology patents, special education, healthcare, housing discrimination, transportation, government benefits, and more. The catalog has 62 entries in 17 categories: 48 local file entries and 14 external references.
+I collect 49 local data files covering disability demographics, employment gaps, web accessibility compliance, assistive technology patents, special education, healthcare, housing discrimination, transportation, government benefits, and more. The catalog has 61 entries in 17 categories: 47 local file entries and 14 external references.
+
+## Corrected December 27, 2026
+
+| File | What was wrong | Now |
+|------|----------------|-----|
+| `census_disability_by_county_2022.csv` | Disability counts added up the wrong Census cells. The median county rate read 1.07% | Everyone in each table, from ACS 2018-2022. The median is 15.77% |
+| `census_disability_states_2021.csv` | The same kind of error. Alabama showed 1,805 people with a disability | Removed. `census_disability_states_2023.json` covers the states, where Alabama has 839,445 (16.7%) |
+
+If you used the county or state file before this date, download it again.
 
 ## What's Inside
 
 ### US Disability Demographics (Census Bureau)
-10 datasets from the American Community Survey covering county, state, and national disability rates.
+9 datasets from the American Community Survey covering county, state, and national disability rates.
 
-- County-level: 3,100+ counties (ACS 5-Year 2022)
-- State-level: 50 states + DC (ACS 5-Year 2021)
+- County-level: 3,222 counties and equivalents (ACS 5-Year 2018-2022)
+- State-level: 50 states + DC + PR (ACS 1-Year 2023)
 - National trends: 13-year trend (11.9% to 13.6%)
 - Demographics: by race, age, sex, and 6 disability types
 

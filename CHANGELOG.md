@@ -1,5 +1,13 @@
 # Changelog - Accessibility Atlas
 
+## 2026-12-27 - Census Corrections
+
+### Fixed
+- `census_disability_by_county_2022.csv` - Disability counts added up the wrong Census cells. Rebuilt from ACS 2018-2022 tables B18101 to B18107 and C18108. The median county rate is 15.77%, was 1.07%.
+
+### Removed
+- `census_disability_states_2021.csv` and its metadata - The same kind of error. `census_disability_states_2023.json` covers the states.
+
 ## 2026-02-19 - Pre-Publication Cleanup
 
 ### Removed

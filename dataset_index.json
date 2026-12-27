@@ -1,11 +1,11 @@
 {
   "metadata": {
     "created_at": "2025-12-21T12:17:29.026619",
-    "updated_at": "2026-12-02",
+    "updated_at": "2026-12-27",
     "version": "4.0",
-    "total_datasets": 62,
+    "total_datasets": 61,
     "note": "Accessibility and disability dataset catalog with local files and external references",
-    "local_dataset_entries": 48,
+    "local_dataset_entries": 47,
     "external_references": 14
   },
   "categories": {
@@ -38,9 +38,10 @@
           "name": "Census Disability by County 2022",
           "local_file": "census_disability_by_county_2022.csv",
           "source": "U.S. Census Bureau ACS",
-          "coverage": "3,100+ counties",
+          "coverage": "3,222 counties and equivalents",
           "access": "Public domain",
-          "format": "CSV"
+          "format": "CSV",
+          "corrected": "2026-12-27"
         },
         {
           "name": "Census Disability by Age/Sex 2022",
@@ -69,14 +70,6 @@
           "source": "U.S. Census Bureau ACS",
           "access": "Public domain",
           "format": "JSON"
-        },
-        {
-          "name": "Census Disability by State 2021",
-          "local_file": "census_disability_states_2021.csv",
-          "source": "U.S. Census Bureau ACS",
-          "coverage": "50 states + DC",
-          "access": "Public domain",
-          "format": "CSV"
         },
         {
           "name": "Census Disability by State 2023",
