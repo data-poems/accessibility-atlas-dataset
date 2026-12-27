@@ -1,8 +1,8 @@
 {
   "dataset_name": "Accessibility Dataset Index",
-  "last_updated": "2026-12-02",
+  "last_updated": "2026-12-27",
   "source": "Curated catalog of accessibility research datasets",
-  "record_count": 62,
+  "record_count": 61,
   "fields": {
     "metadata": "Catalog version, dates, and counts; local and external entries are counted separately",
     "categories": "Category descriptions and dataset entries",
@@ -12,5 +12,5 @@
     "categories.*.datasets[].access": "Recorded access or license terms, not a legal determination",
     "categories.*.datasets[].format": "Dataset format"
   },
-  "notes": "Catalog of 62 entries in 17 categories: 48 local file entries and 14 external references. Alternate formats and companion summaries are separate files; see LICENSES.md for every bundled data file. accessibility_dataset_catalog.json is a smaller external-reference catalog."
+  "notes": "Catalog of 61 entries in 17 categories: 47 local file entries and 14 external references. Alternate formats and companion summaries are separate files; see LICENSES.md for every bundled data file. accessibility_dataset_catalog.json is a smaller external-reference catalog."
 }

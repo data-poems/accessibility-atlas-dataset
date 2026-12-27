@@ -2,7 +2,7 @@
 
 I apply the [MIT license](LICENSE) only to my original code and documentation. Third-party data retains its source terms. This manifest records the attribution and terms already present in the bundled files, catalog, and README; it does not verify or replace the upstream terms.
 
-There are 50 bundled data files, including alternate formats and companion summaries. `dataset_index.json` lists 62 entries in 17 categories: 48 local file entries and 14 external references. The two companion JSON files listed below are not separate catalog entries. `accessibility_dataset_catalog.json` is a smaller catalog of 15 external references, not an additional set of bundled datasets.
+There are 49 bundled data files, including alternate formats and companion summaries. `dataset_index.json` lists 61 entries in 17 categories: 47 local file entries and 14 external references. The two companion JSON files listed below are not separate catalog entries. `accessibility_dataset_catalog.json` is a smaller catalog of 15 external references, not an additional set of bundled datasets.
 
 ## Bundled Data
 
@@ -19,7 +19,6 @@ There are 50 bundled data files, including alternate formats and companion summa
 | [`census_disability_by_race_2022.json`](census_disability_by_race_2022.json) | U.S. Census Bureau ACS | Public domain |
 | [`census_disability_characteristics_2022.json`](census_disability_characteristics_2022.json) | U.S. Census Bureau ACS | Public domain |
 | [`census_disability_national_trends.json`](census_disability_national_trends.json) | U.S. Census Bureau ACS | Public domain |
-| [`census_disability_states_2021.csv`](census_disability_states_2021.csv) | U.S. Census Bureau ACS | Public domain |
 | [`census_disability_states_2023.json`](census_disability_states_2023.json) | U.S. Census Bureau ACS 2023 1-Year Estimates (S1810) | Public domain |
 | [`census_disability_trends_2010_2023.json`](census_disability_trends_2010_2023.json) | U.S. Census Bureau ACS 1-Year Estimates (S1810 + B18101) | Public domain |
 | [`census_disability_trends_clean.json`](census_disability_trends_clean.json) | U.S. Census Bureau ACS 1-Year Estimates (S1810 + B18101) | Public domain (U.S. government data) |
@@ -69,7 +68,7 @@ My original descriptions and notebook code are MIT licensed. Source attributions
 | `accessibility_atlas_demo.ipynb`, `exploration.ipynb`, `notebooks/*.ipynb` | Original code and commentary under MIT; loaded data retains the terms above |
 | `dataset_index.json`, `accessibility_dataset_catalog.json` | Catalog descriptions under MIT; external datasets are not bundled and require their own access agreements |
 | `dataset-metadata.json`, `dataset_index_metadata.json` | Distribution and catalog descriptions under MIT; no license grant for third-party data |
-| `census_disability_states_2021_metadata.json`, `vizwiz_val_annotations_metadata.json` | Descriptive metadata; corresponding source data terms apply |
+| `vizwiz_val_annotations_metadata.json` | Descriptive metadata; corresponding source data terms apply |
 
 ## External References and Limits
 
